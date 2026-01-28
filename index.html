@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试你的正缘什么时候出现</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .question-container {
+            display: none;
+        }
+
+        .question-container.active {
+            display: block;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .question {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-container {
+            display: none;
+            text-align: center;
+        }
+
+        .result-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .result-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .result-content {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: left;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .question {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💕 测试你的正缘什么时候出现 💕</h1>
+        <p class="subtitle">认真回答以下问题，我们将为你揭晓答案</p>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- 问题1 -->
+        <div class="question-container active" data-question="1">
+            <div class="question">
+                <span class="question-number">1</span>
+                你更喜欢在什么时间段活动？
+            </div>
+            <div class="options">
+                <label class="option">
+                    <input type="radio" name="q1" value="A">
+                    <span>清晨，享受第一缕阳光</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="B">
+                    <span>午后，温暖而慵懒</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="C">
+                    <span>傍晚，夕阳西下时分</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="D">
+                    <span>深夜，静谧而神秘</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 问题2 -->
+        <div class="question-container" data-question="2">
+            <div class="question">
+                <span class="question-number">2</span>
+                你理想中的约会地点是？
+            </div>
+            <div class="options">
+                <label class="option">
+                    <input type="radio" name="q2" value="A">
+                    <span>海边或湖边，听浪花声</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="B">
+                    <span>咖啡馆或书店，安静惬意</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="C">
+                    <span>游乐园或音乐节，热闹有趣</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="D">
+                    <span>山林或郊外，亲近自然</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 问题3 -->
+        <div class="question-container" data-question="3">
+            <div class="question">
+                <span class="question-number">3</span>
+                遇到困难时，你会怎么做？
+            </div>
+            <div class="options">
+                <label class="option">
+                    <input type="radio" name="q3" value="A">
+                    <span>立即行动，快速解决问题</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q3" value="B">
+                    <span>冷静思考，寻找最佳方案</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q3" value="C">
+                    <span>向朋友倾诉，寻求建议</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q3" value="D">
+                    <span>暂时放下，等待灵感出现</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 问题4 -->
+        <div class="question-container" data-question="4">
+            <div class="question">
+                <span class="question-number">4</span>
+                你最看重另一半的哪个特质？
+            </div>
+            <div class="options">
+                <label class="option">
+                    <input type="radio" name="q4" value="A">
+                    <span>责任感和上进心</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="B">
+                    <span>幽默感和有趣的灵魂</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="C">
+                    <span>温柔体贴和善解人意</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="D">
+                    <span>独立思考和个性鲜明</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 问题5 -->
+        <div class="question-container" data-question="5">
+            <div class="question">
+                <span class="question-number">5</span>
+                你认为爱情最重要的是？
+            </div>
+            <div class="options">
+                <label class="option">
+                    <input type="radio" name="q5" value="A">
+                    <span>相互信任和理解</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="B">
+                    <span>共同成长和进步</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="C">
+                    <span>浪漫和仪式感</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="D">
+                    <span>心灵契合和默契</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 结果页面 -->
+        <div class="result-container" id="resultContainer">
+            <div class="result-icon" id="resultIcon"></div>
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-content" id="resultContent"></div>
+            <button class="restart-btn" onclick="restartTest()">重新测试</button>
+        </div>
+
+        <div class="button-container" id="buttonContainer">
+            <button id="prevBtn" onclick="prevQuestion()" style="display: none;">上一题</button>
+            <button id="nextBtn" onclick="nextQuestion()" disabled>下一题</button>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestion = 1;
+        const totalQuestions = 5;
+        const answers = {};
+
+        // 结果数据库
+        const results = {
+            '3个月内': {
+                icon: '🌸',
+                title: '3个月内，春暖花开',
+                content: '你的正缘即将在近期出现！可能是在一次朋友聚会、工作场合或是日常的偶然相遇中。你散发的积极能量正在吸引对的人靠近。建议多参加社交活动，保持开放的心态，你的缘分已经在路上了。记得要保持最好的状态，因为爱情可能随时敲门哦！'
+            },
+            '半年内': {
+                icon: '🌻',
+                title: '半年内，夏日邂逅',
+                content: '在接下来的半年里，你会遇到一个让你心动的人。这段时间适合提升自己，培养新的兴趣爱好。你们可能会在学习、旅行或是共同的兴趣圈子里相识。缘分需要一点时间发酵，但当它到来时会是自然而美好的。保持耐心，同时不要停止充实自己的脚步。'
+            },
+            '1年内': {
+                icon: '🍁',
+                title: '1年内，秋意渐浓',
+                content: '你的正缘会在一年内出现，可能是在你完成某个重要目标或经历某些成长之后。这段时间是你蜕变和提升的关键期，专注于事业和个人发展会让你更有魅力。你们的相遇会是在彼此都准备好的时刻，这份感情会更加稳定和成熟。'
+            },
+            '1-2年': {
+                icon: '❄️',
+                title: '1-2年，冬去春来',
+                content: '你的真爱需要一到两年的时间才会出现，但这绝不意味着遥远。这段时间是你沉淀和积累的重要阶段，你会遇到更好的自己，也会吸引更好的人。可能在你不再刻意寻找时，那个对的人就会出现在你的生命里。好的爱情值得等待，而这份等待会让你们的相遇更有意义。'
+            },
+            '随缘': {
+                icon: '🌈',
+                title: '顺其自然，随遇而安',
+                content: '你是一个相信缘分、不强求的人。你的正缘可能随时出现，也可能需要一段时间。重要的是，你享受当下的生活，不会因为单身而焦虑。这种心态反而会让你更有魅力。继续做你自己，保持这份从容，当缘分到来时，你会知道那就是对的人。'
+            }
+        };
+
+        // 初始化
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+
+                // 移除同组其他选项的选中样式
+                const name = radio.name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+                    r.parentElement.classList.remove('selected');
+                });
+
+                // 添加选中样式
+                this.classList.add('selected');
+
+                // 保存答案
+                answers[name] = radio.value;
+
+                // 启用下一题按钮
+                document.getElementById('nextBtn').disabled = false;
+            });
+        });
+
+        function updateProgress() {
+            const progress = (currentQuestion / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function nextQuestion() {
+            if (!answers[`q${currentQuestion}`]) {
+                return;
+            }
+
+            if (currentQuestion < totalQuestions) {
+                // 隐藏当前问题
+                document.querySelector(`[data-question="${currentQuestion}"]`).classList.remove('active');
+
+                // 显示下一个问题
+                currentQuestion++;
+                document.querySelector(`[data-question="${currentQuestion}"]`).classList.add('active');
+
+                // 更新按钮状态
+                document.getElementById('prevBtn').style.display = 'block';
+
+                // 检查是否有答案
+                if (answers[`q${currentQuestion}`]) {
+                    document.getElementById('nextBtn').disabled = false;
+                } else {
+                    document.getElementById('nextBtn').disabled = true;
+                }
+
+                // 如果是最后一题
+                if (currentQuestion === totalQuestions) {
+                    document.getElementById('nextBtn').textContent = '查看结果';
+                    document.getElementById('nextBtn').onclick = showResult;
+                }
+            }
+
+            updateProgress();
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                // 隐藏当前问题
+                document.querySelector(`[data-question="${currentQuestion}"]`).classList.remove('active');
+
+                // 显示上一个问题
+                currentQuestion--;
+                document.querySelector(`[data-question="${currentQuestion}"]`).classList.add('active');
+
+                // 更新按钮状态
+                if (currentQuestion === 1) {
+                    document.getElementById('prevBtn').style.display = 'none';
+                }
+
+                document.getElementById('nextBtn').textContent = '下一题';
+                document.getElementById('nextBtn').onclick = nextQuestion;
+                document.getElementById('nextBtn').disabled = false;
+            }
+
+            updateProgress();
+        }
+
+        function calculateResult() {
+            // 计算各个选项出现的次数
+            const counts = { A: 0, B: 0, C: 0, D: 0 };
+            Object.values(answers).forEach(answer => {
+                counts[answer]++;
+            });
+
+            // 根据答案分布判断结果
+            const maxCount = Math.max(...Object.values(counts));
+            const dominantOptions = Object.keys(counts).filter(key => counts[key] === maxCount);
+
+            // 结果映射逻辑
+            if (dominantOptions.includes('A') && counts.A >= 3) {
+                return '3个月内';
+            } else if (dominantOptions.includes('B') && counts.B >= 3) {
+                return '半年内';
+            } else if (dominantOptions.includes('C') && counts.C >= 3) {
+                return '1年内';
+            } else if (dominantOptions.includes('D') && counts.D >= 3) {
+                return '1-2年';
+            } else {
+                // 答案比较分散
+                return '随缘';
+            }
+        }
+
+        function showResult() {
+            if (!answers[`q${currentQuestion}`]) {
+                return;
+            }
+
+            // 隐藏问题和按钮
+            document.querySelector(`[data-question="${currentQuestion}"]`).classList.remove('active');
+            document.getElementById('buttonContainer').style.display = 'none';
+
+            // 计算结果
+            const resultKey = calculateResult();
+            const result = results[resultKey];
+
+            // 显示结果
+            document.getElementById('resultIcon').textContent = result.icon;
+            document.getElementById('resultTitle').textContent = result.title;
+            document.getElementById('resultContent').textContent = result.content;
+            document.getElementById('resultContainer').classList.add('active');
+
+            // 进度条填满
+            document.getElementById('progressFill').style.width = '100%';
+        }
+
+        function restartTest() {
+            // 重置所有数据
+            currentQuestion = 1;
+            Object.keys(answers).forEach(key => delete answers[key]);
+
+            // 重置所有单选框
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.checked = false;
+                radio.parentElement.classList.remove('selected');
+            });
+
+            // 隐藏结果，显示第一题
+            document.getElementById('resultContainer').classList.remove('active');
+            document.querySelector('[data-question="1"]').classList.add('active');
+            document.getElementById('buttonContainer').style.display = 'flex';
+
+            // 重置按钮
+            document.getElementById('prevBtn').style.display = 'none';
+            document.getElementById('nextBtn').textContent = '下一题';
+            document.getElementById('nextBtn').onclick = nextQuestion;
+            document.getElementById('nextBtn').disabled = true;
+
+            // 重置进度条
+            document.getElementById('progressFill').style.width = '0%';
+        }
+
+        // 初始化进度条
+        updateProgress();
+    </script>
+</body>
+</html>
