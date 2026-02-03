@@ -50,10 +50,172 @@
             color: var(--text-primary);
             line-height: 1.6;
         }
+
+        /* 页面布局 */
+        #app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 头部样式 */
+        .header {
+            background: var(--card-white);
+            padding: var(--spacing-lg) var(--spacing-xl);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+            text-align: center;
+        }
+
+        .progress-info {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* 主体容器 */
+        .main-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: var(--spacing-xl);
+            display: flex;
+            gap: var(--spacing-xl);
+            flex: 1;
+        }
+
+        /* 左侧导航 */
+        .navigation {
+            width: 240px;
+            flex-shrink: 0;
+            background: var(--card-white);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-progress {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .nav-progress-bar {
+            height: 6px;
+            background: var(--status-pending);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .nav-progress-fill {
+            height: 100%;
+            background: var(--accent-gold);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        /* 右侧问题区域 */
+        .questions-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        /* 底部提交按钮 */
+        .submit-container {
+            position: fixed;
+            bottom: var(--spacing-xl);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 99;
+        }
+
+        .submit-btn {
+            width: 160px;
+            height: 48px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--status-pending);
+            color: #B0B0B0;
+        }
+
+        .submit-btn:not(:disabled) {
+            background: var(--accent-gold);
+            color: var(--card-white);
+        }
+
+        .submit-btn:not(:disabled):hover {
+            background: #B8956A;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(201, 169, 110, 0.3);
+        }
+
+        .submit-btn:disabled {
+            cursor: not-allowed;
+        }
     </style>
 </head>
 <body>
     <!-- 页面容器 -->
-    <div id="app"></div>
+    <div id="app">
+        <!-- 头部区域 -->
+        <header class="header">
+            <h1 class="title">Design Change System Function Test</h1>
+            <div class="progress-info">
+                <span class="progress-text">已完成 <span id="completedCount">0</span> / 10</span>
+            </div>
+        </header>
+
+        <!-- 主体容器 -->
+        <main class="main-container">
+            <!-- 左侧导航面板 -->
+            <nav class="navigation" id="navigation">
+                <div class="nav-progress">
+                    <div class="nav-progress-bar">
+                        <div class="nav-progress-fill" id="navProgressFill"></div>
+                    </div>
+                </div>
+                <ul class="nav-list" id="navList">
+                    <!-- 导航项将由 JavaScript 生成 -->
+                </ul>
+            </nav>
+
+            <!-- 右侧问题区域 -->
+            <section class="questions-container" id="questionsContainer">
+                <!-- 问题卡片将由 JavaScript 生成 -->
+            </section>
+        </main>
+
+        <!-- 底部提交按钮 -->
+        <div class="submit-container">
+            <button class="submit-btn" id="submitBtn" disabled>
+                提交测试
+            </button>
+        </div>
+
+        <!-- 结果页面（初始隐藏） -->
+        <div class="result-page" id="resultPage" style="display: none;">
+            <!-- 结果内容将由 JavaScript 生成 -->
+        </div>
+    </div>
 </body>
 </html>
