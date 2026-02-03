@@ -20,6 +20,10 @@
             --status-pending: #E8E6E1;
             --status-active: #D4B78A;
 
+            /* 按钮颜色 */
+            --button-disabled-text: #B0B0B0;
+            --button-hover-bg: #B8956A;
+
             /* 间距 */
             --spacing-xxl: 48px;
             --spacing-xl: 32px;
@@ -155,7 +159,7 @@
             cursor: pointer;
             transition: all 0.3s ease;
             background: var(--status-pending);
-            color: #B0B0B0;
+            color: var(--button-disabled-text);
         }
 
         .submit-btn:not(:disabled) {
@@ -164,13 +168,18 @@
         }
 
         .submit-btn:not(:disabled):hover {
-            background: #B8956A;
+            background: var(--button-hover-bg);
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(201, 169, 110, 0.3);
         }
 
         .submit-btn:disabled {
             cursor: not-allowed;
+        }
+
+        /* 结果页面 */
+        .result-page {
+            display: none;
         }
     </style>
 </head>
@@ -213,7 +222,7 @@
         </div>
 
         <!-- 结果页面（初始隐藏） -->
-        <div class="result-page" id="resultPage" style="display: none;">
+        <div class="result-page" id="resultPage">
             <!-- 结果内容将由 JavaScript 生成 -->
         </div>
     </div>
