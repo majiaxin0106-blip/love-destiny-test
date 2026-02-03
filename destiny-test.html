@@ -3,271 +3,717 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Design Change System Function Test</title>
+    <title>测试你的正缘什么时候出现</title>
     <style>
-        /* CSS 变量系统 */
-        :root {
-            /* 主色调 */
-            --bg-warm-white: #F5F3EE;
-            --card-white: #FFFFFF;
-            --text-primary: #2C3E50;
-            --accent-gold: #C9A96E;
-            --text-secondary: #7F8C8D;
-            --border-color: #E8E6E1;
-
-            /* 状态色 */
-            --status-completed: #C9A96E;
-            --status-pending: #E8E6E1;
-            --status-active: #D4B78A;
-
-            /* 按钮颜色 */
-            --button-disabled-text: #B0B0B0;
-            --button-hover-bg: #B8956A;
-
-            /* 间距 */
-            --spacing-xxl: 48px;
-            --spacing-xl: 32px;
-            --spacing-lg: 24px;
-            --spacing-md: 16px;
-            --spacing-sm: 12px;
-            --spacing-xs: 8px;
-
-            /* 圆角 */
-            --radius-lg: 12px;
-            --radius-md: 8px;
-            --radius-sm: 4px;
-        }
-
-        /* 全局重置 */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        /* 字体系统 */
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI',
-                         'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
-                         sans-serif;
-            background: var(--bg-warm-white);
-            color: var(--text-primary);
-            line-height: 1.6;
-        }
-
-        /* 页面布局 */
-        #app {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             display: flex;
-            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
         }
 
-        /* 头部样式 */
-        .header {
-            background: var(--card-white);
-            padding: var(--spacing-lg) var(--spacing-xl);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .title {
-            font-size: 32px;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: var(--spacing-xs);
-            text-align: center;
-        }
-
-        .progress-info {
-            text-align: center;
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
-
-        /* 主体容器 */
-        .main-container {
-            max-width: 1200px;
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
             width: 100%;
-            margin: 0 auto;
-            padding: var(--spacing-xl);
-            display: flex;
-            gap: var(--spacing-xl);
-            flex: 1;
+            padding: 40px;
+            animation: fadeIn 0.5s ease-in;
         }
 
-        /* 左侧导航 */
-        .navigation {
-            width: 240px;
-            flex-shrink: 0;
-            background: var(--card-white);
-            border-radius: var(--radius-lg);
-            padding: var(--spacing-lg);
-            height: fit-content;
-            position: sticky;
-            top: 120px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .nav-progress {
-            margin-bottom: var(--spacing-lg);
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
         }
 
-        .nav-progress-bar {
-            height: 6px;
-            background: var(--status-pending);
-            border-radius: 3px;
-            overflow: hidden;
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
         }
 
-        .nav-progress-fill {
-            height: 100%;
-            background: var(--accent-gold);
-            width: 0%;
-            transition: width 0.3s ease;
-        }
-
-        .nav-list {
-            list-style: none;
-        }
-
-        /* 右侧问题区域 */
-        .questions-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: var(--spacing-md);
-        }
-
-        /* 底部提交按钮 */
-        .submit-container {
-            position: fixed;
-            bottom: var(--spacing-xl);
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 99;
-        }
-
-        .submit-btn {
-            width: 160px;
-            height: 48px;
-            border: none;
-            border-radius: var(--radius-md);
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            background: var(--status-pending);
-            color: var(--button-disabled-text);
-        }
-
-        .submit-btn:not(:disabled) {
-            background: var(--accent-gold);
-            color: var(--card-white);
-        }
-
-        .submit-btn:not(:disabled):hover {
-            background: var(--button-hover-bg);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(201, 169, 110, 0.3);
-        }
-
-        .submit-btn:disabled {
-            cursor: not-allowed;
-        }
-
-        /* 结果页面 */
-        .result-page {
+        .question-container {
             display: none;
         }
 
-        /* 响应式设计 */
-        @media (max-width: 1024px) {
-            .main-container {
-                flex-direction: column;
-            }
+        .question-container.active {
+            display: block;
+            animation: slideIn 0.4s ease-out;
+        }
 
-            .navigation {
-                width: 100%;
-                position: static;
-                margin-bottom: var(--spacing-lg);
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
             }
-
-            .nav-list {
-                display: flex;
-                flex-wrap: wrap;
-                gap: var(--spacing-sm);
+            to {
+                opacity: 1;
+                transform: translateX(0);
             }
         }
 
+        .question {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-container {
+            display: none;
+            text-align: center;
+        }
+
+        .result-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .result-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .result-content {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: left;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .navigation-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .nav-item {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #e9ecef;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            border-color: #667eea;
+            transform: scale(1.1);
+        }
+
+        .nav-item.answered {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .nav-item.current {
+            border-color: #667eea;
+            border-width: 3px;
+            transform: scale(1.15);
+        }
+
         @media (max-width: 768px) {
-            .title {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
                 font-size: 24px;
             }
 
-            .main-container {
-                padding: var(--spacing-md);
-            }
-
-            .navigation {
-                padding: var(--spacing-md);
-            }
-
-            .submit-container {
-                bottom: var(--spacing-md);
-            }
-
-            .submit-btn {
-                width: 140px;
-                height: 44px;
-                font-size: 15px;
+            .question {
+                font-size: 18px;
             }
         }
     </style>
 </head>
 <body>
-    <!-- 页面容器 -->
-    <div id="app">
-        <!-- 头部区域 -->
-        <header class="header">
-            <h1 class="title">Design Change System Function Test</h1>
-            <div class="progress-info">
-                <span class="progress-text">已完成 <span id="completedCount">0</span> / 10</span>
-            </div>
-        </header>
+    <div class="container">
+        <h1>💕 测试你的正缘什么时候出现 💕</h1>
+        <p class="subtitle">认真回答以下问题，我们将为你揭晓答案</p>
 
-        <!-- 主体容器 -->
-        <main class="main-container">
-            <!-- 左侧导航面板 -->
-            <nav class="navigation" id="navigation">
-                <div class="nav-progress">
-                    <div class="nav-progress-bar">
-                        <div class="nav-progress-fill" id="navProgressFill"></div>
-                    </div>
-                </div>
-                <ul class="nav-list" id="navList">
-                    <!-- 导航项将由 JavaScript 生成 -->
-                </ul>
-            </nav>
-
-            <!-- 右侧问题区域 -->
-            <section class="questions-container" id="questionsContainer">
-                <!-- 问题卡片将由 JavaScript 生成 -->
-            </section>
-        </main>
-
-        <!-- 底部提交按钮 -->
-        <div class="submit-container">
-            <button class="submit-btn" id="submitBtn" disabled>
-                提交测试
-            </button>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
         </div>
 
-        <!-- 结果页面（初始隐藏） -->
-        <div class="result-page" id="resultPage">
-            <!-- 结果内容将由 JavaScript 生成 -->
+        <!-- 问题容器 - 动态渲染 -->
+        <div id="questionsContainer"></div>
+
+        <!-- 导航面板 -->
+        <div class="navigation-panel" id="navigationPanel"></div>
+
+        <!-- 结果页面 -->
+        <div class="result-container" id="resultContainer">
+            <div class="result-icon" id="resultIcon"></div>
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-content" id="resultContent"></div>
+            <button class="restart-btn" onclick="restartTest()">重新测试</button>
+        </div>
+
+        <div class="button-container" id="buttonContainer">
+            <button id="prevBtn" onclick="prevQuestion()" style="display: none;">上一题</button>
+            <button id="nextBtn" onclick="nextQuestion()" disabled>下一题</button>
         </div>
     </div>
+
+    <script>
+        // 定义10道题目
+        const questions = [
+            {
+                id: 1,
+                question: "你通常如何度过周末？",
+                options: [
+                    { value: "A", text: "在家安静阅读或休息" },
+                    { value: "B", text: "约朋友聚会聊天" },
+                    { value: "C", text: "外出探索新的地方或参加活动" },
+                    { value: "D", text: "专注于自己的兴趣爱好，如绘画、手工等" }
+                ]
+            },
+            {
+                id: 2,
+                question: "当你和恋人产生分歧时，你更倾向于？",
+                options: [
+                    { value: "A", text: "立刻与对方沟通，表达自己的想法" },
+                    { value: "B", text: "先冷静一段时间，思考后再交流" },
+                    { value: "C", text: "尝试从对方角度看问题,求妥协" },
+                    { value: "D", text: "直接按照对方的意思来，避免冲突" }
+                ]
+            },
+            {
+                id: 3,
+                question: "你理想中的完美约会是？",
+                options: [
+                    { value: "A", text: "浪漫的烛光晚餐" },
+                    { value: "B", text: "刺激的户外冒险，如登山、滑雪" },
+                    { value: "C", text: "温馨的居家电影之夜" },
+                    { value: "D", text: "参加一场有趣的艺术展览或讲座" }
+                ]
+            },
+            {
+                id: 4,
+                question: "你认为伴侣最重要的品质是？",
+                options: [
+                    { value: "A", text: "诚实和信任" },
+                    { value: "B", text: "善良和有同情心" },
+                    { value: "C", text: "责任心和可靠性" },
+                    { value: "D", text: "聪明和有才华" }
+                ]
+            },
+            {
+                id: 5,
+                question: "从八字角度看，若你是男性，你觉得自己八字中财星的状态更接近以下哪种？（若不了解八字可凭直觉选）",
+                options: [
+                    { value: "A", text: "旺而有力，且为喜用神" },
+                    { value: "B", text: "较弱，但有其他干支生扶" },
+                    { value: "C", text: "财星混杂，正财偏财都有且力量相近" },
+                    { value: "D", text: "八字中基本不见财星" }
+                ]
+            },
+            {
+                id: 6,
+                question: "若你是女性，你认为自己八字中官星的情况是？（若不了解八字可凭直觉选）",
+                options: [
+                    { value: "A", text: "官星为喜用神，且位于日支" },
+                    { value: "B", text: "官星较弱，受其他干支克制" },
+                    { value: "C", text: "有多个官星，且有合化情况" },
+                    { value: "D", text: "八字中官星不明显" }
+                ]
+            },
+            {
+                id: 7,
+                question: "请凭直觉选择一张塔罗牌对应的选项：",
+                options: [
+                    { value: "A", text: "星星正位" },
+                    { value: "B", text: "权杖四正位" },
+                    { value: "C", text: "圣杯八正位" },
+                    { value: "D", text: "女皇正位" }
+                ]
+            },
+            {
+                id: 8,
+                question: "你觉得自己与异性相处时，更像哪种 MBTI 类型中的表现？",
+                options: [
+                    { value: "A", text: "外向热情，主动交流（如 ESFP）" },
+                    { value: "B", text: "温柔体贴，善于倾听（如 ISFJ）" },
+                    { value: "C", text: "理性冷静，分析问题（如 INTJ）" },
+                    { value: "D", text: "活泼开朗，充满创意（如 ENFP）" }
+                ]
+            },
+            {
+                id: 9,
+                question: "你相信一见钟情吗？",
+                options: [
+                    { value: "A", text: "非常相信，感觉对了就对了" },
+                    { value: "B", text: "有点相信，但也需要后续了解" },
+                    { value: "C", text: "不太相信，更看重相处过程" },
+                    { value: "D", text: "完全不相信，觉得很不现实" }
+                ]
+            },
+            {
+                id: 10,
+                question: "你认为自己未来的正缘会在什么场景出现？",
+                options: [
+                    { value: "A", text: "工作场合，如同事、合作伙伴" },
+                    { value: "B", text: "朋友聚会或社交活动中" },
+                    { value: "C", text: "旅行途中或某个陌生的城市" },
+                    { value: "D", text: "通过家人、亲戚介绍" }
+                ]
+            }
+        ];
+
+        let currentQuestion = 1;
+        const totalQuestions = 10;
+        const answers = {};
+
+        // 结果数据库
+        const results = {
+            '3个月内': {
+                icon: '🌸',
+                title: '3个月内，春暖花开',
+                content: '你的正缘即将在近期出现！可能是在一次朋友聚会、工作场合或是日常的偶然相遇中。你散发的积极能量正在吸引对的人靠近。建议多参加社交活动，保持开放的心态，你的缘分已经在路上了。记得要保持最好的状态，因为爱情可能随时敲门哦！'
+            },
+            '半年内': {
+                icon: '🌻',
+                title: '半年内，夏日邂逅',
+                content: '在接下来的半年里，你会遇到一个让你心动的人。这段时间适合提升自己，培养新的兴趣爱好。你们可能会在学习、旅行或是共同的兴趣圈子里相识。缘分需要一点时间发酵，但当它到来时会是自然而美好的。保持耐心，同时不要停止充实自己的脚步。'
+            },
+            '1年内': {
+                icon: '🍁',
+                title: '1年内，秋意渐浓',
+                content: '你的正缘会在一年内出现，可能是在你完成某个重要目标或经历某些成长之后。这段时间是你蜕变和提升的关键期，专注于事业和个人发展会让你更有魅力。你们的相遇会是在彼此都准备好的时刻，这份感情会更加稳定和成熟。'
+            },
+            '1-2年': {
+                icon: '❄️',
+                title: '1-2年，冬去春来',
+                content: '你的真爱需要一到两年的时间才会出现，但这绝不意味着遥远。这段时间是你沉淀和积累的重要阶段，你会遇到更好的自己，也会吸引更好的人。可能在你不再刻意寻找时，那个对的人就会出现在你的生命里。好的爱情值得等待，而这份等待会让你们的相遇更有意义。'
+            },
+            '随缘': {
+                icon: '🌈',
+                title: '顺其自然，随遇而安',
+                content: '你是一个相信缘分、不强求的人。你的正缘可能随时出现，也可能需要一段时间。重要的是，你享受当下的生活，不会因为单身而焦虑。这种心态反而会让你更有魅力。继续做你自己，保持这份从容，当缘分到来时，你会知道那就是对的人。'
+            }
+        };
+
+        // 渲染所有问题
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = `question-container ${index === 0 ? 'active' : ''}`;
+                questionDiv.setAttribute('data-question', q.id);
+
+                let optionsHTML = '';
+                q.options.forEach(option => {
+                    optionsHTML += `
+                        <label class="option">
+                            <input type="radio" name="q${q.id}" value="${option.value}">
+                            <span>${option.text}</span>
+                        </label>
+                    `;
+                });
+
+                questionDiv.innerHTML = `
+                    <div class="question">
+                        <span class="question-number">${q.id}</span>
+                        ${q.question}
+                    </div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                `;
+
+                container.appendChild(questionDiv);
+            });
+
+            // 为所有选项添加事件监听
+            attachOptionListeners();
+        }
+
+        // 渲染导航面板
+        function renderNavigation() {
+            const navPanel = document.getElementById('navigationPanel');
+            navPanel.innerHTML = '';
+
+            for (let i = 1; i <= totalQuestions; i++) {
+                const navItem = document.createElement('div');
+                navItem.className = 'nav-item';
+                navItem.textContent = i;
+                navItem.setAttribute('data-question', i);
+
+                // 添加点击事件
+                navItem.addEventListener('click', () => {
+                    jumpToQuestion(i);
+                });
+
+                navPanel.appendChild(navItem);
+            }
+
+            updateNavigation();
+        }
+
+        // 更新导航面板状态
+        function updateNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach((item, index) => {
+                const questionNum = index + 1;
+                item.classList.remove('answered', 'current');
+
+                // 标记已回答的问题
+                if (answers[`q${questionNum}`]) {
+                    item.classList.add('answered');
+                }
+
+                // 标记当前问题
+                if (questionNum === currentQuestion) {
+                    item.classList.add('current');
+                }
+            });
+        }
+
+        // 跳转到指定问题
+        function jumpToQuestion(questionNum) {
+            if (questionNum < 1 || questionNum > totalQuestions) return;
+
+            // 隐藏当前问题
+            document.querySelector(`[data-question="${currentQuestion}"]`).classList.remove('active');
+
+            // 显示目标问题
+            currentQuestion = questionNum;
+            document.querySelector(`[data-question="${currentQuestion}"]`).classList.add('active');
+
+            // 更新按钮状态
+            updateButtons();
+            updateNavigation();
+            updateProgress();
+        }
+
+        // 附加选项监听器
+        function attachOptionListeners() {
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+
+                    // 移除同组其他选项的选中样式
+                    const name = radio.name;
+                    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+                        r.parentElement.classList.remove('selected');
+                    });
+
+                    // 添加选中样式
+                    this.classList.add('selected');
+
+                    // 保存答案
+                    answers[name] = radio.value;
+
+                    // 启用下一题按钮
+                    document.getElementById('nextBtn').disabled = false;
+
+                    // 更新导航面板
+                    updateNavigation();
+
+                    // 检查是否所有问题都已回答
+                    checkAllAnswered();
+                });
+            });
+        }
+
+        // 检查是否所有问题都已回答
+        function checkAllAnswered() {
+            const allAnswered = Object.keys(answers).length === totalQuestions;
+            if (allAnswered && currentQuestion === totalQuestions) {
+                document.getElementById('nextBtn').disabled = false;
+            }
+        }
+
+        // 更新按钮状态
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            // 上一题按钮
+            prevBtn.style.display = currentQuestion > 1 ? 'block' : 'none';
+
+            // 下一题按钮
+            if (answers[`q${currentQuestion}`]) {
+                nextBtn.disabled = false;
+            } else {
+                nextBtn.disabled = true;
+            }
+
+            // 最后一题改为"查看结果"
+            if (currentQuestion === totalQuestions) {
+                nextBtn.textContent = '查看结果';
+                nextBtn.onclick = showResult;
+            } else {
+                nextBtn.textContent = '下一题';
+                nextBtn.onclick = nextQuestion;
+            }
+        }
+
+        // 初始化
+        function init() {
+            renderQuestions();
+            renderNavigation();
+            updateProgress();
+            updateButtons();
+        }
+
+        function updateProgress() {
+            const progress = (currentQuestion / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function nextQuestion() {
+            if (!answers[`q${currentQuestion}`]) {
+                return;
+            }
+
+            if (currentQuestion < totalQuestions) {
+                // 隐藏当前问题
+                document.querySelector(`[data-question="${currentQuestion}"]`).classList.remove('active');
+
+                // 显示下一个问题
+                currentQuestion++;
+                document.querySelector(`[data-question="${currentQuestion}"]`).classList.add('active');
+
+                // 更新状态
+                updateButtons();
+                updateNavigation();
+                updateProgress();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                // 隐藏当前问题
+                document.querySelector(`[data-question="${currentQuestion}"]`).classList.remove('active');
+
+                // 显示上一个问题
+                currentQuestion--;
+                document.querySelector(`[data-question="${currentQuestion}"]`).classList.add('active');
+
+                // 更新状态
+                updateButtons();
+                updateNavigation();
+                updateProgress();
+            }
+        }
+
+        function calculateResult() {
+            // 计算各个选项出现的次数
+            const counts = { A: 0, B: 0, C: 0, D: 0 };
+            Object.values(answers).forEach(answer => {
+                counts[answer]++;
+            });
+
+            // 根据答案分布判断结果
+            const maxCount = Math.max(...Object.values(counts));
+            const dominantOptions = Object.keys(counts).filter(key => counts[key] === maxCount);
+
+            // 结果映射逻辑
+            if (dominantOptions.includes('A') && counts.A >= 3) {
+                return '3个月内';
+            } else if (dominantOptions.includes('B') && counts.B >= 3) {
+                return '半年内';
+            } else if (dominantOptions.includes('C') && counts.C >= 3) {
+                return '1年内';
+            } else if (dominantOptions.includes('D') && counts.D >= 3) {
+                return '1-2年';
+            } else {
+                // 答案比较分散
+                return '随缘';
+            }
+        }
+
+        function showResult() {
+            if (!answers[`q${currentQuestion}`]) {
+                return;
+            }
+
+            // 隐藏问题和按钮
+            document.querySelector(`[data-question="${currentQuestion}"]`).classList.remove('active');
+            document.getElementById('buttonContainer').style.display = 'none';
+
+            // 计算结果
+            const resultKey = calculateResult();
+            const result = results[resultKey];
+
+            // 显示结果
+            document.getElementById('resultIcon').textContent = result.icon;
+            document.getElementById('resultTitle').textContent = result.title;
+            document.getElementById('resultContent').textContent = result.content;
+            document.getElementById('resultContainer').classList.add('active');
+
+            // 进度条填满
+            document.getElementById('progressFill').style.width = '100%';
+        }
+
+        function restartTest() {
+            // 重置所有数据
+            currentQuestion = 1;
+            Object.keys(answers).forEach(key => delete answers[key]);
+
+            // 隐藏结果，显示第一题
+            document.getElementById('resultContainer').classList.remove('active');
+            document.getElementById('buttonContainer').style.display = 'flex';
+
+            // 重新渲染所有内容
+            renderQuestions();
+            renderNavigation();
+            updateProgress();
+            updateButtons();
+        }
+
+        // 页面加载完成后初始化
+        init();
+    </script>
 </body>
 </html>
