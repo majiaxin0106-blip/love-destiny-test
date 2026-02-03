@@ -215,6 +215,48 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         }
 
+        .navigation-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .nav-item {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #e9ecef;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            border-color: #667eea;
+            transform: scale(1.1);
+        }
+
+        .nav-item.answered {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .nav-item.current {
+            border-color: #667eea;
+            border-width: 3px;
+            transform: scale(1.15);
+        }
+
         @media (max-width: 768px) {
             .container {
                 padding: 30px 20px;
@@ -239,135 +281,11 @@
             <div class="progress-fill" id="progressFill"></div>
         </div>
 
-        <!-- 问题1 -->
-        <div class="question-container active" data-question="1">
-            <div class="question">
-                <span class="question-number">1</span>
-                你更喜欢在什么时间段活动？
-            </div>
-            <div class="options">
-                <label class="option">
-                    <input type="radio" name="q1" value="A">
-                    <span>清晨，享受第一缕阳光</span>
-                </label>
-                <label class="option">
-                    <input type="radio" name="q1" value="B">
-                    <span>午后，温暖而慵懒</span>
-                </label>
-                <label class="option">
-                    <input type="radio" name="q1" value="C">
-                    <span>傍晚，夕阳西下时分</span>
-                </label>
-                <label class="option">
-                    <input type="radio" name="q1" value="D">
-                    <span>深夜，静谧而神秘</span>
-                </label>
-            </div>
-        </div>
+        <!-- 问题容器 - 动态渲染 -->
+        <div id="questionsContainer"></div>
 
-        <!-- 问题2 -->
-        <div class="question-container" data-question="2">
-            <div class="question">
-                <span class="question-number">2</span>
-                你理想中的约会地点是？
-            </div>
-            <div class="options">
-                <label class="option">
-                    <input type="radio" name="q2" value="A">
-                    <span>海边或湖边，听浪花声</span>
-                </label>
-                <label class="option">
-                    <input type="radio" name="q2" value="B">
-                    <span>咖啡馆或书店，安静惬意</span>
-                </label>
-                <label class="option">
-                    <input type="radio" name="q2" value="C">
-                    <span>游乐园或音乐节，热闹有趣</span>
-                </label>
-                <label class="option">
-                    <input type="radio" name="q2" value="D">
-                    <span>山林或郊外，亲近自然</span>
-                </label>
-            </div>
-        </div>
-
-        <!-- 问题3 -->
-        <div class="question-container" data-question="3">
-            <div class="question">
-                <span class="question-number">3</span>
-                遇到困难时，你会怎么做？
-            </div>
-            <div class="options">
-                <label class="option">
-                    <input type="radio" name="q3" value="A">
-                    <span>立即行动，快速解决问题</span>
-                </label>
-                <label class="option">
-                    <input type="radio" name="q3" value="B">
-                    <span>冷静思考，寻找最佳方案</span>
-                </label>
-                <label class="option">
-                    <input type="radio" name="q3" value="C">
-                    <span>向朋友倾诉，寻求建议</span>
-                </label>
-                <label class="option">
-                    <input type="radio" name="q3" value="D">
-                    <span>暂时放下，等待灵感出现</span>
-                </label>
-            </div>
-        </div>
-
-        <!-- 问题4 -->
-        <div class="question-container" data-question="4">
-            <div class="question">
-                <span class="question-number">4</span>
-                你最看重另一半的哪个特质？
-            </div>
-            <div class="options">
-                <label class="option">
-                    <input type="radio" name="q4" value="A">
-                    <span>责任感和上进心</span>
-                </label>
-                <label class="option">
-                    <input type="radio" name="q4" value="B">
-                    <span>幽默感和有趣的灵魂</span>
-                </label>
-                <label class="option">
-                    <input type="radio" name="q4" value="C">
-                    <span>温柔体贴和善解人意</span>
-                </label>
-                <label class="option">
-                    <input type="radio" name="q4" value="D">
-                    <span>独立思考和个性鲜明</span>
-                </label>
-            </div>
-        </div>
-
-        <!-- 问题5 -->
-        <div class="question-container" data-question="5">
-            <div class="question">
-                <span class="question-number">5</span>
-                你认为爱情最重要的是？
-            </div>
-            <div class="options">
-                <label class="option">
-                    <input type="radio" name="q5" value="A">
-                    <span>相互信任和理解</span>
-                </label>
-                <label class="option">
-                    <input type="radio" name="q5" value="B">
-                    <span>共同成长和进步</span>
-                </label>
-                <label class="option">
-                    <input type="radio" name="q5" value="C">
-                    <span>浪漫和仪式感</span>
-                </label>
-                <label class="option">
-                    <input type="radio" name="q5" value="D">
-                    <span>心灵契合和默契</span>
-                </label>
-            </div>
-        </div>
+        <!-- 导航面板 -->
+        <div class="navigation-panel" id="navigationPanel"></div>
 
         <!-- 结果页面 -->
         <div class="result-container" id="resultContainer">
@@ -384,8 +302,112 @@
     </div>
 
     <script>
+        // 定义10道题目
+        const questions = [
+            {
+                id: 1,
+                question: "你通常如何度过周末？",
+                options: [
+                    { value: "A", text: "在家安静阅读或休息" },
+                    { value: "B", text: "约朋友聚会聊天" },
+                    { value: "C", text: "外出探索新的地方或参加活动" },
+                    { value: "D", text: "专注于自己的兴趣爱好，如绘画、手工等" }
+                ]
+            },
+            {
+                id: 2,
+                question: "当你和恋人产生分歧时，你更倾向于？",
+                options: [
+                    { value: "A", text: "立刻与对方沟通，表达自己的想法" },
+                    { value: "B", text: "先冷静一段时间，思考后再交流" },
+                    { value: "C", text: "尝试从对方角度看问题，寻求妥协" },
+                    { value: "D", text: "直接按照对方的意思来，避免冲突" }
+                ]
+            },
+            {
+                id: 3,
+                question: "你理想中的完美约会是？",
+                options: [
+                    { value: "A", text: "浪漫的烛光晚餐" },
+                    { value: "B", text: "刺激的户外冒险，如登山、滑雪" },
+                    { value: "C", text: "温馨的居家电影之夜" },
+                    { value: "D", text: "参加一场有趣的艺术展览或讲座" }
+                ]
+            },
+            {
+                id: 4,
+                question: "你认为伴侣最重要的品质是？",
+                options: [
+                    { value: "A", text: "诚实和信任" },
+                    { value: "B", text: "善良和有同情心" },
+                    { value: "C", text: "责任心和可靠性" },
+                    { value: "D", text: "聪明和有才华" }
+                ]
+            },
+            {
+                id: 5,
+                question: "从八字角度看，若你是男性，你觉得自己八字中财星的状态更接近以下哪种？（若不了解八字可凭直觉选）",
+                options: [
+                    { value: "A", text: "旺而有力，且为喜用神" },
+                    { value: "B", text: "较弱，但有其他干支生扶" },
+                    { value: "C", text: "财星混杂，正财偏财都有且力量相近" },
+                    { value: "D", text: "八字中基本不见财星" }
+                ]
+            },
+            {
+                id: 6,
+                question: "若你是女性，你认为自己八字中官星的情况是？（若不了解八字可凭直觉选）",
+                options: [
+                    { value: "A", text: "官星为喜用神，且位于日支" },
+                    { value: "B", text: "官星较弱，受其他干支克制" },
+                    { value: "C", text: "有多个官星，且有合化情况" },
+                    { value: "D", text: "八字中官星不明显" }
+                ]
+            },
+            {
+                id: 7,
+                question: "请凭直觉选择一张塔罗牌对应的选项：",
+                options: [
+                    { value: "A", text: "星星正位" },
+                    { value: "B", text: "权杖四正位" },
+                    { value: "C", text: "圣杯八正位" },
+                    { value: "D", text: "女皇正位" }
+                ]
+            },
+            {
+                id: 8,
+                question: "你觉得自己与异性相处时，更像哪种 MBTI 类型中的表现？",
+                options: [
+                    { value: "A", text: "外向热情，主动交流（如 ESFP）" },
+                    { value: "B", text: "温柔体贴，善于倾听（如 ISFJ）" },
+                    { value: "C", text: "理性冷静，分析问题（如 INTJ）" },
+                    { value: "D", text: "活泼开朗，充满创意（如 ENFP）" }
+                ]
+            },
+            {
+                id: 9,
+                question: "你相信一见钟情吗？",
+                options: [
+                    { value: "A", text: "非常相信，感觉对了就对了" },
+                    { value: "B", text: "有点相信，但也需要后续了解" },
+                    { value: "C", text: "不太相信，更看重相处过程" },
+                    { value: "D", text: "完全不相信，觉得很不现实" }
+                ]
+            },
+            {
+                id: 10,
+                question: "你认为自己未来的正缘会在什么场景出现？",
+                options: [
+                    { value: "A", text: "工作场合，如同事、合作伙伴" },
+                    { value: "B", text: "朋友聚会或社交活动中" },
+                    { value: "C", text: "旅行途中或某个陌生的城市" },
+                    { value: "D", text: "通过家人、亲戚介绍" }
+                ]
+            }
+        ];
+
         let currentQuestion = 1;
-        const totalQuestions = 5;
+        const totalQuestions = 10;
         const answers = {};
 
         // 结果数据库
@@ -417,28 +439,172 @@
             }
         };
 
-        // 初始化
-        document.querySelectorAll('.option').forEach(option => {
-            option.addEventListener('click', function() {
-                const radio = this.querySelector('input[type="radio"]');
-                radio.checked = true;
+        // 渲染所有问题
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
 
-                // 移除同组其他选项的选中样式
-                const name = radio.name;
-                document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
-                    r.parentElement.classList.remove('selected');
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = `question-container ${index === 0 ? 'active' : ''}`;
+                questionDiv.setAttribute('data-question', q.id);
+
+                let optionsHTML = '';
+                q.options.forEach(option => {
+                    optionsHTML += `
+                        <label class="option">
+                            <input type="radio" name="q${q.id}" value="${option.value}">
+                            <span>${option.text}</span>
+                        </label>
+                    `;
                 });
 
-                // 添加选中样式
-                this.classList.add('selected');
+                questionDiv.innerHTML = `
+                    <div class="question">
+                        <span class="question-number">${q.id}</span>
+                        ${q.question}
+                    </div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                `;
 
-                // 保存答案
-                answers[name] = radio.value;
-
-                // 启用下一题按钮
-                document.getElementById('nextBtn').disabled = false;
+                container.appendChild(questionDiv);
             });
-        });
+
+            // 为所有选项添加事件监听
+            attachOptionListeners();
+        }
+
+        // 渲染导航面板
+        function renderNavigation() {
+            const navPanel = document.getElementById('navigationPanel');
+            navPanel.innerHTML = '';
+
+            for (let i = 1; i <= totalQuestions; i++) {
+                const navItem = document.createElement('div');
+                navItem.className = 'nav-item';
+                navItem.textContent = i;
+                navItem.setAttribute('data-question', i);
+
+                // 添加点击事件
+                navItem.addEventListener('click', () => {
+                    jumpToQuestion(i);
+                });
+
+                navPanel.appendChild(navItem);
+            }
+
+            updateNavigation();
+        }
+
+        // 更新导航面板状态
+        function updateNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach((item, index) => {
+                const questionNum = index + 1;
+                item.classList.remove('answered', 'current');
+
+                // 标记已回答的问题
+                if (answers[`q${questionNum}`]) {
+                    item.classList.add('answered');
+                }
+
+                // 标记当前问题
+                if (questionNum === currentQuestion) {
+                    item.classList.add('current');
+                }
+            });
+        }
+
+        // 跳转到指定问题
+        function jumpToQuestion(questionNum) {
+            if (questionNum < 1 || questionNum > totalQuestions) return;
+
+            // 隐藏当前问题
+            document.querySelector(`[data-question="${currentQuestion}"]`).classList.remove('active');
+
+            // 显示目标问题
+            currentQuestion = questionNum;
+            document.querySelector(`[data-question="${currentQuestion}"]`).classList.add('active');
+
+            // 更新按钮状态
+            updateButtons();
+            updateNavigation();
+            updateProgress();
+        }
+
+        // 附加选项监听器
+        function attachOptionListeners() {
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+
+                    // 移除同组其他选项的选中样式
+                    const name = radio.name;
+                    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+                        r.parentElement.classList.remove('selected');
+                    });
+
+                    // 添加选中样式
+                    this.classList.add('selected');
+
+                    // 保存答案
+                    answers[name] = radio.value;
+
+                    // 启用下一题按钮
+                    document.getElementById('nextBtn').disabled = false;
+
+                    // 更新导航面板
+                    updateNavigation();
+
+                    // 检查是否所有问题都已回答
+                    checkAllAnswered();
+                });
+            });
+        }
+
+        // 检查是否所有问题都已回答
+        function checkAllAnswered() {
+            const allAnswered = Object.keys(answers).length === totalQuestions;
+            if (allAnswered && currentQuestion === totalQuestions) {
+                document.getElementById('nextBtn').disabled = false;
+            }
+        }
+
+        // 更新按钮状态
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            // 上一题按钮
+            prevBtn.style.display = currentQuestion > 1 ? 'block' : 'none';
+
+            // 下一题按钮
+            if (answers[`q${currentQuestion}`]) {
+                nextBtn.disabled = false;
+            } else {
+                nextBtn.disabled = true;
+            }
+
+            // 最后一题改为"查看结果"
+            if (currentQuestion === totalQuestions) {
+                nextBtn.textContent = '查看结果';
+                nextBtn.onclick = showResult;
+            } else {
+                nextBtn.textContent = '下一题';
+                nextBtn.onclick = nextQuestion;
+            }
+        }
+
+        // 初始化
+        function init() {
+            renderQuestions();
+            renderNavigation();
+            updateProgress();
+            updateButtons();
+        }
 
         function updateProgress() {
             const progress = (currentQuestion / totalQuestions) * 100;
@@ -458,24 +624,11 @@
                 currentQuestion++;
                 document.querySelector(`[data-question="${currentQuestion}"]`).classList.add('active');
 
-                // 更新按钮状态
-                document.getElementById('prevBtn').style.display = 'block';
-
-                // 检查是否有答案
-                if (answers[`q${currentQuestion}`]) {
-                    document.getElementById('nextBtn').disabled = false;
-                } else {
-                    document.getElementById('nextBtn').disabled = true;
-                }
-
-                // 如果是最后一题
-                if (currentQuestion === totalQuestions) {
-                    document.getElementById('nextBtn').textContent = '查看结果';
-                    document.getElementById('nextBtn').onclick = showResult;
-                }
+                // 更新状态
+                updateButtons();
+                updateNavigation();
+                updateProgress();
             }
-
-            updateProgress();
         }
 
         function prevQuestion() {
@@ -487,17 +640,11 @@
                 currentQuestion--;
                 document.querySelector(`[data-question="${currentQuestion}"]`).classList.add('active');
 
-                // 更新按钮状态
-                if (currentQuestion === 1) {
-                    document.getElementById('prevBtn').style.display = 'none';
-                }
-
-                document.getElementById('nextBtn').textContent = '下一题';
-                document.getElementById('nextBtn').onclick = nextQuestion;
-                document.getElementById('nextBtn').disabled = false;
+                // 更新状态
+                updateButtons();
+                updateNavigation();
+                updateProgress();
             }
-
-            updateProgress();
         }
 
         function calculateResult() {
@@ -554,29 +701,19 @@
             currentQuestion = 1;
             Object.keys(answers).forEach(key => delete answers[key]);
 
-            // 重置所有单选框
-            document.querySelectorAll('input[type="radio"]').forEach(radio => {
-                radio.checked = false;
-                radio.parentElement.classList.remove('selected');
-            });
-
             // 隐藏结果，显示第一题
             document.getElementById('resultContainer').classList.remove('active');
-            document.querySelector('[data-question="1"]').classList.add('active');
             document.getElementById('buttonContainer').style.display = 'flex';
 
-            // 重置按钮
-            document.getElementById('prevBtn').style.display = 'none';
-            document.getElementById('nextBtn').textContent = '下一题';
-            document.getElementById('nextBtn').onclick = nextQuestion;
-            document.getElementById('nextBtn').disabled = true;
-
-            // 重置进度条
-            document.getElementById('progressFill').style.width = '0%';
+            // 重新渲染所有内容
+            renderQuestions();
+            renderNavigation();
+            updateProgress();
+            updateButtons();
         }
 
-        // 初始化进度条
-        updateProgress();
+        // 页面加载完成后初始化
+        init();
     </script>
 </body>
 </html>
