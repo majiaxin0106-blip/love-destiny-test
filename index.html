@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>测试你的正缘什么时候出现</title>
     <style>
+        :root {
+            --bg-warm-white: #F5F3EE;
+            --accent-gold: #C9A96E;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -13,7 +18,7 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--bg-warm-white);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -43,7 +48,7 @@
         }
 
         h1 {
-            color: #667eea;
+            color: var(--accent-gold);
             text-align: center;
             margin-bottom: 10px;
             font-size: 28px;
@@ -85,7 +90,7 @@
 
         .question-number {
             display: inline-block;
-            background: #667eea;
+            background: var(--accent-gold);
             color: white;
             width: 30px;
             height: 30px;
@@ -115,13 +120,13 @@
 
         .option:hover {
             background: #e9ecef;
-            border-color: #667eea;
+            border-color: var(--accent-gold);
             transform: translateX(5px);
         }
 
         .option.selected {
-            background: #667eea;
-            border-color: #667eea;
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
             color: white;
         }
 
@@ -143,7 +148,7 @@
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            background: var(--accent-gold);
             width: 0%;
             transition: width 0.4s ease;
         }
@@ -155,7 +160,7 @@
         }
 
         button {
-            background: #667eea;
+            background: var(--accent-gold);
             color: white;
             border: none;
             padding: 12px 30px;
@@ -167,9 +172,9 @@
         }
 
         button:hover {
-            background: #5568d3;
+            background: #B89860;
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 5px 15px rgba(201, 169, 110, 0.4);
         }
 
         button:disabled {
@@ -195,7 +200,7 @@
 
         .result-title {
             font-size: 24px;
-            color: #667eea;
+            color: var(--accent-gold);
             margin-bottom: 15px;
             font-weight: bold;
         }
@@ -212,7 +217,7 @@
         }
 
         .restart-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--accent-gold);
         }
 
         .navigation-panel {
@@ -241,18 +246,18 @@
         }
 
         .nav-item:hover {
-            border-color: #667eea;
+            border-color: var(--accent-gold);
             transform: scale(1.1);
         }
 
         .nav-item.answered {
-            background: #667eea;
+            background: var(--accent-gold);
             color: white;
-            border-color: #667eea;
+            border-color: var(--accent-gold);
         }
 
         .nav-item.current {
-            border-color: #667eea;
+            border-color: var(--accent-gold);
             border-width: 3px;
             transform: scale(1.15);
         }
