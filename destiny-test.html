@@ -181,6 +181,49 @@
         .result-page {
             display: none;
         }
+
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .navigation {
+                width: 100%;
+                position: static;
+                margin-bottom: var(--spacing-lg);
+            }
+
+            .nav-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: var(--spacing-sm);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 24px;
+            }
+
+            .main-container {
+                padding: var(--spacing-md);
+            }
+
+            .navigation {
+                padding: var(--spacing-md);
+            }
+
+            .submit-container {
+                bottom: var(--spacing-md);
+            }
+
+            .submit-btn {
+                width: 140px;
+                height: 44px;
+                font-size: 15px;
+            }
+        }
     </style>
 </head>
 <body>
