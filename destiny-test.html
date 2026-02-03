@@ -16,6 +16,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: var(--bg-warm-white);
@@ -24,6 +28,14 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
+            opacity: 0;
+            animation: pageLoad 0.6s ease-out forwards;
+        }
+
+        @keyframes pageLoad {
+            to {
+                opacity: 1;
+            }
         }
 
         .container {
@@ -124,6 +136,10 @@
             transform: translateX(5px);
         }
 
+        .option:active {
+            transform: translateX(3px);
+        }
+
         .option.selected {
             background: var(--accent-gold);
             border-color: var(--accent-gold);
@@ -171,7 +187,7 @@
             font-weight: 500;
         }
 
-        button:hover {
+        button:hover:not(:disabled) {
             background: #B89860;
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(201, 169, 110, 0.4);
@@ -181,6 +197,11 @@
             background: #ccc;
             cursor: not-allowed;
             transform: none;
+            opacity: 0.6;
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
         }
 
         .result-container {
